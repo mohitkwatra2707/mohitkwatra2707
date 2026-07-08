@@ -1,0 +1,23 @@
+---
+# cPanel Git Version Control deploy file.
+# Lives at the repo root. Runs on the SERVER every time you click
+# "Update from Remote" + "Deploy HEAD Commit" in cPanel > Git Version Control
+# (or automatically, if you set up a post-receive push).
+#
+# EDIT THE ONE REMAINING PLACEHOLDER:
+#   USERNAME  -> your cPanel username (see cPanel > General Information > "Username").
+#               On Namecheap shared hosting it's auto-generated, e.g. "pickdrop".
+#
+# Confirm the exact DEPLOYPATH in cPanel > Subdomains > "Document Root" column
+# for foodapp.pickdrops.com. It is usually one of:
+#   /home/USERNAME/foodapp.pickdrops.com      (subdomain-named folder)
+#   /home/USERNAME/public_html/foodapp        (nested under public_html)
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/USERNAME/foodapp.pickdrops.com/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp index.html   $DEPLOYPATH
+    - /bin/cp styles.css   $DEPLOYPATH
+    - /bin/cp app.js       $DEPLOYPATH
+    # Add a line per new file you introduce, e.g.:
+    # - /bin/cp -R assets   $DEPLOYPATH

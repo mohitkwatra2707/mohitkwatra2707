@@ -1,0 +1,45 @@
+name: Deploy to cPanel subdomain (FTP)
+
+# Auto-deploys on every push to main. This is the simplest path:
+# GitHub uploads the changed files straight into your subdomain's docroot
+# over FTP/FTPS. No server-side git needed.
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:      # lets you trigger a deploy manually from the Actions tab
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          # --- Set these in GitHub > Repo > Settings > Secrets and variables > Actions ---
+          server:   ${{ secrets.FTP_SERVER }}     # e.g. ftp.pickdrops.com  (or the server IP)
+          username: ${{ secrets.FTP_USERNAME }}   # a cPanel FTP account, e.g. deploy@pickdrops.com
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps                          # use ftps (secure); fall back to ftp only if needed
+          port:     21
+
+          # Where the files land on the server. Path is relative to the FTP
+          # account's home. For the main cPanel FTP user this is /home/USERNAME/,
+          # so a subdomain docroot is typically one of:
+          #   ./foodapp.pickdrops.com/
+          #   ./public_html/foodapp/
+          # If you make a dedicated FTP account locked to the subdomain folder,
+          # this simplifies to just:  ./
+          server-dir: ./foodapp.pickdrops.com/
+
+          # Don't upload repo/dev files to the live site.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            .cpanel.yml
+            serve.ps1
+            README.md

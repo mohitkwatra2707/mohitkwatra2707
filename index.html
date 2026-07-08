@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickBite — Food Delivery</title>
+  <meta name="description" content="QuickBite — order delicious food from your favourite local restaurants, delivered fast." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>" />
+</head>
+<body>
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="QuickBite home">
+        <span class="logo-mark">🍔</span>
+        <span class="logo-text">Quick<span>Bite</span></span>
+      </a>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="Search dishes or restaurants…" aria-label="Search food" />
+      </div>
+
+      <div class="header-actions">
+        <div class="location" title="Deliver to">
+          <span aria-hidden="true">📍</span>
+          <span class="location-text">Downtown</span>
+        </div>
+        <button id="cartToggle" class="cart-btn" aria-label="Open cart">
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">⚡ Delivery in under 30 minutes</p>
+        <h1>Your favourite food,<br />delivered <span class="accent">fast</span>.</h1>
+        <p class="hero-sub">Order from the best local restaurants with easy, on-demand delivery straight to your door.</p>
+        <a href="#menu" class="btn btn-primary btn-lg">Order now</a>
+        <div class="hero-stats">
+          <div><strong>500+</strong><span>Restaurants</span></div>
+          <div><strong>30 min</strong><span>Avg delivery</span></div>
+          <div><strong>4.8★</strong><span>Rated by users</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-emoji e1">🍕</div>
+        <div class="hero-emoji e2">🍜</div>
+        <div class="hero-emoji e3">🥗</div>
+        <div class="hero-emoji e4">🍰</div>
+        <div class="hero-plate">🍔</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORIES ============ -->
+  <nav class="categories container" id="categories" aria-label="Food categories">
+    <!-- filled by JS -->
+  </nav>
+
+  <!-- ============ MENU ============ -->
+  <main class="container">
+    <section id="menu" class="menu-section">
+      <div class="section-head">
+        <h2>Popular near you</h2>
+        <p id="resultCount" class="muted"></p>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <!-- filled by JS -->
+      </div>
+      <p id="emptyState" class="empty-state" hidden>😔 No dishes match your search. Try something else.</p>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how">
+      <h2>How it works</h2>
+      <div class="how-grid">
+        <div class="how-card"><span class="how-num">1</span><span class="how-emoji">🍽️</span><h3>Choose a dish</h3><p>Browse menus from restaurants around you.</p></div>
+        <div class="how-card"><span class="how-num">2</span><span class="how-emoji">🛒</span><h3>Add to cart</h3><p>Build your order and adjust quantities.</p></div>
+        <div class="how-card"><span class="how-num">3</span><span class="how-emoji">🛵</span><h3>Fast delivery</h3><p>We deliver hot and fresh to your door.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark">🍔</span><span class="logo-text">Quick<span>Bite</span></span></a>
+        <p class="muted">Delicious food, delivered fast.</p>
+      </div>
+      <div class="footer-cols">
+        <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Blog</a></div>
+        <div><h4>Support</h4><a href="#">Help Center</a><a href="#">Contact</a><a href="#">FAQ</a></div>
+        <div><h4>Legal</h4><a href="#">Terms</a><a href="#">Privacy</a></div>
+      </div>
+    </div>
+    <p class="copyright">© 2026 QuickBite. Built for demo purposes.</p>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your order</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- filled by JS -->
+    </div>
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-emoji">🛒</div>
+      <p>Your cart is empty.</p>
+      <p class="muted">Add some delicious dishes to get started!</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+      <div class="summary-row"><span>Delivery fee</span><span id="deliveryFee">$2.99</span></div>
+      <div class="summary-row total"><span>Total</span><span id="total">$0.00</span></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ============ CHECKOUT MODAL ============ -->
+  <div class="modal-overlay" id="checkoutModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="icon-btn modal-close" id="checkoutClose" aria-label="Close">✕</button>
+      <div id="checkoutStep">
+        <h2 id="checkoutTitle">Delivery details</h2>
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <label>Full name<input type="text" name="name" required placeholder="Jane Doe" /></label>
+          <label>Phone<input type="tel" name="phone" required placeholder="(555) 123-4567" /></label>
+          <label>Delivery address<input type="text" name="address" required placeholder="123 Main St, Apt 4B" /></label>
+          <div class="form-row">
+            <label>City<input type="text" name="city" required placeholder="Downtown" /></label>
+            <label>ZIP<input type="text" name="zip" required placeholder="10001" /></label>
+          </div>
+          <label>Payment method
+            <select name="payment">
+              <option>Cash on delivery</option>
+              <option>Credit / Debit card</option>
+              <option>Digital wallet</option>
+            </select>
+          </label>
+          <div class="modal-summary">
+            <span>Order total</span><strong id="modalTotal">$0.00</strong>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Place order</button>
+        </form>
+      </div>
+      <div id="successStep" hidden class="success-step">
+        <div class="success-check">✅</div>
+        <h2>Order placed!</h2>
+        <p>Thanks, <span id="successName">friend</span>! Your food is being prepared.</p>
+        <p class="eta">Estimated delivery: <strong id="etaTime">25–35 min</strong></p>
+        <button class="btn btn-primary btn-block" id="successClose">Back to menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
