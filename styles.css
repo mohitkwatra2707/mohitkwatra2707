@@ -21,6 +21,11 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* The JS shows/hides overlays via the `hidden` attribute. Class rules that set
+   `display` (.modal-overlay, .cart-empty) outrank the browser default
+   `[hidden] { display: none }`, so keep `hidden` authoritative. */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {

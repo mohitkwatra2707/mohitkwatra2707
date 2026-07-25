@@ -4,17 +4,13 @@
 # "Update from Remote" + "Deploy HEAD Commit" in cPanel > Git Version Control
 # (or automatically, if you set up a post-receive push).
 #
-# EDIT THE ONE REMAINING PLACEHOLDER:
-#   USERNAME  -> your cPanel username (see cPanel > General Information > "Username").
-#               On Namecheap shared hosting it's auto-generated, e.g. "pickdrop".
-#
-# Confirm the exact DEPLOYPATH in cPanel > Subdomains > "Document Root" column
-# for foodapp.pickdrops.com. It is usually one of:
-#   /home/USERNAME/foodapp.pickdrops.com      (subdomain-named folder)
-#   /home/USERNAME/public_html/foodapp        (nested under public_html)
+# STILL TO CONFIRM: the DEPLOYPATH below must match the subdomain's real docroot.
+# Check cPanel > Domains > "Document Root" for foodapp.pickdrops.com. Usually one of:
+#   /home/bulkreph/foodapp.pickdrops.com      (subdomain-named folder)  <- set below
+#   /home/bulkreph/public_html/foodapp        (nested under public_html)
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/USERNAME/foodapp.pickdrops.com/
+    - export DEPLOYPATH=/home/bulkreph/foodapp.pickdrops.com/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp index.html   $DEPLOYPATH
     - /bin/cp styles.css   $DEPLOYPATH
